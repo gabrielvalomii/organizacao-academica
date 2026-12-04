@@ -36,6 +36,14 @@ public class Disciplina {
         return professor;
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setProfessor(String professor) {
+        this.professor = professor;
+    }
+
     public List<TarefaAcademica> getTarefas() {
         return tarefas;
     }

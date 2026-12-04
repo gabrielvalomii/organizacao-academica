@@ -57,10 +57,58 @@ public class Main {
         }
 
         // ===== Relatório =====
+        mostrarRelatorio(estudante, agenda);
+
+        // ===== Comandos (atualizar / deletar disciplina) =====
+        while (true) {
+            System.out.println();
+            System.out.println("d + codigo = deleta disciplina");
+            System.out.println("u + codigo = atualiza disciplina");
+            System.out.println("l = mostra esse relatório novamente");
+            System.out.println("s = sair");
+            System.out.print("> ");
+            if (!sc.hasNextLine()) {
+                break;
+            }
+            String comando = sc.nextLine().trim();
+            if (comando.isEmpty()) {
+                continue;
+            }
+
+            String letra = comando.substring(0, 1).toLowerCase();
+            String codigo = comando.substring(1).trim();
+
+            if (letra.equals("s")) {
+                break;
+            } else if (letra.equals("l")) {
+                mostrarRelatorio(estudante, agenda);
+            } else if (letra.equals("d") || letra.equals("u")) {
+                Disciplina disciplina = buscarDisciplina(estudante, codigo);
+                if (disciplina == null) {
+                    System.out.println("  Disciplina com código \"" + codigo + "\" não encontrada.");
+                } else if (letra.equals("d")) {
+                    agenda.removerTarefas(disciplina.getTarefas());
+                    estudante.removerDisciplina(disciplina);
+                    System.out.println("Disciplina " + disciplina.getNome() + " deletada.");
+                } else {
+                    disciplina.setNome(lerTexto(sc, "Novo nome"));
+                    disciplina.setProfessor(lerTexto(sc, "Novo professor"));
+                    System.out.println("Disciplina " + disciplina.getCodigo() + " atualizada.");
+                }
+            } else {
+                System.out.println("  Comando inválido.");
+            }
+        }
+
+        sc.close();
+    }
+
+    private static void mostrarRelatorio(Estudante estudante, AgendaAcademica agenda) {
         System.out.println("\n=== Organização Acadêmica ===\n");
         System.out.println("Disciplinas matriculadas:");
         for (Disciplina disciplina : estudante.getDisciplinas()) {
-            System.out.println("- " + disciplina.getNome() + " (" + disciplina.getCodigo() + ")");
+            System.out.println("- " + disciplina.getNome() + " (" + disciplina.getCodigo() + ")"
+                    + " | Professor: " + disciplina.getProfessor());
         }
 
         System.out.println();
@@ -72,8 +120,27 @@ public class Main {
 
         System.out.println();
         System.out.println(agenda.relatorioResumo());
+    }
 
-        sc.close();
+    private static Disciplina buscarDisciplina(Estudante estudante, String codigo) {
+        for (Disciplina disciplina : estudante.getDisciplinas()) {
+            if (disciplina.getCodigo().equalsIgnoreCase(codigo)) {
+                return disciplina;
+            }
+        }
+        return null;
+    }
+
+    private static String lerTexto(Scanner sc, String rotulo) {
+        String texto = "";
+        while (texto.isEmpty()) {
+            System.out.print(rotulo + ": ");
+            texto = sc.nextLine().trim();
+            if (texto.isEmpty()) {
+                System.out.println("  " + rotulo + " não pode ser vazio.");
+            }
+        }
+        return texto;
     }
 
     private static void cadastrarDisciplina(Scanner sc, Estudante estudante, AgendaAcademica agenda, int numDisciplina) {

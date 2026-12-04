@@ -18,6 +18,10 @@ public class AgendaAcademica {
         tarefas.add(tarefa);
     }
 
+    public void removerTarefas(List<TarefaAcademica> tarefasRemovidas) {
+        tarefas.removeAll(tarefasRemovidas);
+    }
+
     public void listarResumo() {
         System.out.println("Agenda de " + estudante.getNome() + "\n");
 

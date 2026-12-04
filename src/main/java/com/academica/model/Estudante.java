@@ -26,6 +26,10 @@ public class Estudante {
         disciplinas.add(disciplina);
     }
 
+    public void removerDisciplina(Disciplina disciplina) {
+        disciplinas.remove(disciplina);
+    }
+
     public List<Disciplina> getDisciplinas() {
         return disciplinas;
     }
