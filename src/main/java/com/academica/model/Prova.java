@@ -18,7 +18,7 @@ public class Prova extends TarefaAcademica {
     @Override
     public String mostrarDetalhes() {
         return "[Prova] " + titulo +
-                " | Prazo: " + prazo +
+                " | Prazo: " + getPrazoFormatado() +
                 " | Prioridade: " + prioridade +
                 " | Conteúdo: " + conteudo +
                 " | Observação: " + descricao;

@@ -1,9 +1,14 @@
 package com.academica.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.time.temporal.ChronoUnit;
 
 public abstract class TarefaAcademica {
+    public static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
+
     protected String titulo;
     protected LocalDate prazo;
     protected String descricao;
@@ -34,6 +39,10 @@ public abstract class TarefaAcademica {
 
     public LocalDate getPrazo() {
         return prazo;
+    }
+
+    public String getPrazoFormatado() {
+        return prazo.format(FORMATO_DATA);
     }
 
     public String getDescricao() {

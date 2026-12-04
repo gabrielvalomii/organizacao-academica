@@ -23,7 +23,7 @@ public class Atividade extends TarefaAcademica {
     @Override
     public String mostrarDetalhes() {
         return "[Atividade] " + titulo +
-                " | Prazo: " + prazo +
+                " | Prazo: " + getPrazoFormatado() +
                 " | Prioridade: " + prioridade +
                 " | Descrição: " + descricao +
                 " | Categoria: " + categoria;

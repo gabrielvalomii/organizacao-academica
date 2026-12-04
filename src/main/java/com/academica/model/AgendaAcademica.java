@@ -39,7 +39,7 @@ public class AgendaAcademica {
 
         for (int i = 0; i < limite; i++) {
             TarefaAcademica tarefa = ordenadas.get(i);
-            System.out.println((i + 1) + ". " + tarefa.getTipo() + " - " + tarefa.getTitulo() + " | Prazo: " + tarefa.getPrazo());
+            System.out.println((i + 1) + ". " + tarefa.getTipo() + " - " + tarefa.getTitulo() + " | Prazo: " + tarefa.getPrazoFormatado());
         }
     }
 
